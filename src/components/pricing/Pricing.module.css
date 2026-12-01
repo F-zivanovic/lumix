@@ -71,7 +71,21 @@
 }
 .switch[aria-checked='true'] .knob { transform: translateX(18px); }
 
+.freeWrap {
+  display: grid;
+  grid-template-columns: 0fr;
+  margin-left: -14px; /* poništava razmak reda dok je oznaka skrivena */
+  transition: grid-template-columns 450ms var(--ease), margin-left 450ms var(--ease);
+}
+.freeWrap[data-visible='true'] { grid-template-columns: 1fr; margin-left: 0; }
+.freeWrap[data-visible='true'] .freeBadge { opacity: 1; transform: none; transition-delay: 80ms; }
+.freeInner { min-width: 0; overflow: hidden; }
+
 .freeBadge {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 300ms ease, transform 450ms var(--ease);
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   height: 26px;
@@ -170,8 +184,8 @@
     box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 .cta:hover { background: var(--color-brand); color: var(--color-white); transform: translateY(-1px); }
-.ctaPrimary { border-color: transparent; background: var(--gradient-btn-booking); color: var(--color-white); }
-.ctaPrimary:hover { background: var(--gradient-btn-booking); filter: brightness(1.08); box-shadow: 0 8px 24px -8px rgba(12, 152, 155, 0.6); }
+.ctaPrimary { border-color: transparent; background: var(--gradient-btn-booking) border-box; color: var(--color-white); }
+.ctaPrimary:hover { background: var(--gradient-btn-booking) border-box; filter: brightness(1.08); box-shadow: 0 8px 24px -8px rgba(12, 152, 155, 0.6); }
 .ctaIcon { flex-shrink: 0; transition: transform var(--dur) var(--ease); }
 .ctaIcon :global(*) { vector-effect: non-scaling-stroke; stroke-width: 1.7px; }
 .ctaPrimary:hover .ctaIcon { transform: translateX(2px); }

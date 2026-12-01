@@ -2,22 +2,20 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import type { SiteContent } from '@/content/types';
 import { Container, Icon } from '@/components/ui';
+import { localePath } from '@/lib/i18n';
 import styles from './Footer.module.css';
 
 export function Footer({ site }: { site: SiteContent }) {
   const { footer } = site;
+  const href = (p: string) => localePath(site.locale, p);
   return (
     <footer className={styles.footer}>
       <Container className={styles.nav}>
-        <nav aria-label="Footer">
+        <nav aria-label={site.ui.footerNav}>
           <ul className={styles.links}>
             {footer.links.map((l) => (
               <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={styles.link}
-                  aria-current={footer.activeHref === l.href ? 'page' : undefined}
-                >
+                <Link href={href(l.href)} className={styles.link}>
                   {l.label}
                 </Link>
               </li>
@@ -38,7 +36,7 @@ export function Footer({ site }: { site: SiteContent }) {
         {footer.legal.map((l, i) => (
           <Fragment key={l.href}>
             {i > 0 && <span aria-hidden> | </span>}
-            <Link href={l.href}>{l.label}</Link>
+            <Link href={href(l.href)}>{l.label}</Link>
           </Fragment>
         ))}
       </div>

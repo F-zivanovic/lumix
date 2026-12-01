@@ -17,7 +17,6 @@
   transition: color var(--dur) var(--ease);
 }
 .link:hover { color: var(--color-brand-light); }
-.link[aria-current='page'] { color: var(--color-brand-light); font-weight: 600; }
 
 .social { display: flex; gap: 28px; }
 .socialLink {
@@ -37,7 +36,8 @@
   align-items: center;
   justify-content: center;
   min-height: 38px;
-  padding: 6px var(--gutter);
+  /* donja traka se proteže i ispod trake za navigaciju na telefonu (iPhone) */
+  padding: 6px var(--gutter) calc(6px + env(safe-area-inset-bottom));
   background: var(--gradient-legal);
   font-size: var(--fs-14);
   line-height: 1.6;
@@ -46,5 +46,7 @@
 .legal a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 720px) {
-  .nav { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .nav { flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .links { justify-content: center; gap: 12px 24px; }
+  .legal { flex-wrap: wrap; gap: 0 8px; white-space: normal; text-align: center; }
 }

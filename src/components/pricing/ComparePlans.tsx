@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import type { BillingPeriod, CompareValue, PricingPageContent } from '@/content/types';
-import { Container, Icon } from '@/components/ui';
+import { Container, Icon, SmartLink } from '@/components/ui';
+import { planHref } from './planHref';
 import styles from './ComparePlans.module.css';
 
 interface ComparePlansProps {
@@ -89,13 +89,13 @@ export function ComparePlans({ content, period }: ComparePlansProps) {
                 <td />
                 {plans.map((p, i) => (
                   <td key={p.id} className={styles.ctaCell}>
-                    <Link
-                      href={`${content.signupHref}?plan=${p.id}&billing=${period}`}
+                    <SmartLink
+                      href={planHref(content.signupHref, p.id, period)}
                       className={`${styles.cta} ${i === featuredIndex ? styles.ctaPrimary : ''}`}
                     >
                       <span>{p.cta}</span>
                       {i === featuredIndex && <Icon name="chevron-right" size={16} className={styles.ctaIcon} />}
-                    </Link>
+                    </SmartLink>
                   </td>
                 ))}
               </tr>

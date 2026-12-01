@@ -27,15 +27,20 @@ export interface ImageAsset {
 /* ---------- Globalni sadržaj (header / footer) ---------- */
 
 export interface SiteContent {
+  locale: Locale;
   name: string;
   logo: ImageAsset;
+  /** Linkovi u navigaciji; putanje su bez jezičkog prefiksa ('/pricing', '/#product'). */
   nav: Link[];
-  languages: { code: Locale; label: string }[];
-  login: Link;
-  businessLogin: Link;
+  languages: { code: Locale; label: string; short: string }[];
+  /** Login linkovi se prikazuju tek kada se zadaju (aplikacija još ne postoji). */
+  login?: Link;
+  businessLogin?: Link;
+  /** Uključivanje delova sajta koji postoje u kodu, ali se još ne prikazuju. */
+  features: { booking: boolean };
+  ui: { home: string; mainNav: string; footerNav: string; openMenu: string; closeMenu: string; language: string };
   footer: {
     links: Link[];
-    activeHref?: string;
     social: { label: string; href: string; icon: IconName }[];
     legal: Link[];
   };

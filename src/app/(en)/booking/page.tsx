@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { getBookingPage, getSalons } from '@/lib/content';
+import { notFound } from 'next/navigation';
+import { getBookingPage, getSalons, getSiteContent } from '@/lib/content';
 import { SalonFinder } from '@/components/salons/SalonFinder';
 import { ClosingCta } from '@/components/sections/ClosingCta/ClosingCta';
 
@@ -9,6 +10,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BookingPage() {
+  // Booking je za sada isključen (jedan salon) — uključuje se u content/*/site.ts → features.booking
+  if (!(await getSiteContent()).features.booking) notFound();
   const [page, salons] = await Promise.all([getBookingPage(), getSalons()]);
   return (
     <>

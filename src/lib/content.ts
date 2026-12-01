@@ -9,13 +9,19 @@ import { home as homeEn } from '@/content/en/home';
 import { booking as bookingEn, salons as salonsEn } from '@/content/en/booking';
 import { salonProfiles as salonProfilesEn } from '@/content/en/salon-profiles';
 import { pricing as pricingEn } from '@/content/en/pricing';
+import { site as siteSr } from '@/content/sr/site';
+import { home as homeSr } from '@/content/sr/home';
+import { pricing as pricingSr } from '@/content/sr/pricing';
 
-export const defaultLocale: Locale = 'en';
+export { defaultLocale } from './i18n';
+import { defaultLocale } from './i18n';
 
-const sites: Partial<Record<Locale, SiteContent>> = { en: siteEn };
+const sites: Partial<Record<Locale, SiteContent>> = { en: siteEn, sr: siteSr };
 const pages: Partial<Record<Locale, Record<string, PageContent>>> = {
   en: { [homeEn.slug]: homeEn },
+  sr: { [homeSr.slug]: homeSr },
 };
+const pricingPages: Partial<Record<Locale, PricingPageContent>> = { en: pricingEn, sr: pricingSr };
 const bookingPages: Partial<Record<Locale, BookingPageContent>> = { en: bookingEn };
 
 export async function getSiteContent(locale: Locale = defaultLocale): Promise<SiteContent> {
@@ -45,6 +51,6 @@ export async function getSalon(
   return salon && profile ? { salon, profile } : null;
 }
 
-export async function getPricingPage(_locale: Locale = defaultLocale): Promise<PricingPageContent> {
-  return pricingEn;
+export async function getPricingPage(locale: Locale = defaultLocale): Promise<PricingPageContent> {
+  return pricingPages[locale] ?? pricingEn;
 }

@@ -1,4 +1,5 @@
 import type { PageContent } from '../types';
+import { INSTAGRAM_URL } from './site';
 
 export const home: PageContent = {
   slug: '/',
@@ -15,14 +16,14 @@ export const home: PageContent = {
       description:
         'The elegant way to schedule meetings & appointments, 24/7. Embed our smart scheduling widget and let your clients book the right service, with the right provider, at the right time - make it easier for your clients.',
       ctas: [
-        { label: 'Start Your One-Month Free Trial', href: '/signup', variant: 'primary' },
-        { label: 'Request a Demo', href: '/demo', variant: 'outline' },
+        { label: 'Start Your One-Month Free Trial', href: INSTAGRAM_URL, variant: 'primary' },
+        { label: 'Request a Demo', href: INSTAGRAM_URL, variant: 'outline' },
       ],
       image: {
-        src: '/images/hero-laptop.png',
+        src: '/images/hero-laptop.webp',
         alt: 'Laptop showing a beauty salon website with the Lumix Book booking widget open',
-        width: 650,
-        height: 433,
+        width: 2000,
+        height: 1333,
       },
     },
     {
@@ -65,14 +66,14 @@ export const home: PageContent = {
         'Customizable to your branding & needs',
       ],
       ctas: [
-        { label: 'Start Free Trial', href: '/signup', variant: 'primary', icon: 'arrow-filled' },
-        { label: 'Request a Demo', href: '/demo', variant: 'outline' },
+        { label: 'Start Free Trial', href: INSTAGRAM_URL, variant: 'primary', icon: 'arrow-filled' },
+        { label: 'Request a Demo', href: INSTAGRAM_URL, variant: 'outline' },
       ],
       image: {
-        src: '/images/dashboard-calendar.png',
+        src: '/images/booking-calendar.webp',
         alt: 'Lumix Book booking widget — selecting a date and time',
-        width: 638,
-        height: 383,
+        width: 2000,
+        height: 1198,
       },
     },
     {
@@ -106,8 +107,8 @@ export const home: PageContent = {
       description:
         'Set up your booking widget in minutes and start accepting appointments directly on your website.',
       ctas: [
-        { label: 'Start Free Trial', href: '/signup', variant: 'primary', icon: 'chevron-right' },
-        { label: 'Request a Demo', href: '/demo', variant: 'outline' },
+        { label: 'Start Free Trial', href: INSTAGRAM_URL, variant: 'primary', icon: 'chevron-right' },
+        { label: 'Request a Demo', href: INSTAGRAM_URL, variant: 'outline' },
       ],
     },
   ],
