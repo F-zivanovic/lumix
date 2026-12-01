@@ -17,10 +17,11 @@ npm run typecheck
 
 ```
 src/
-  app/                    rute (layout.tsx = header + footer, page.tsx = početna, booking/ = lista salona)
+  app/                    rute: (en)/ = engleski (bez prefiksa), sr/ = srpski (/sr/...), _views/ = zajednički prikaz
   content/
     types.ts              model sadržaja (stranica = lista sekcija)
-    en/site.ts            globalni sadržaj: navigacija, footer, društvene mreže
+    en/site.ts            globalni sadržaj: navigacija, footer, Instagram, uključeni delovi sajta (features)
+    sr/                   srpski prevodi: site.ts, home.ts, pricing.ts
     en/home.ts            sadržaj početne stranice
     en/booking.ts         booking stranica: tekstovi, usluge, gradovi, filteri + lista salona
     en/salon-profiles.ts  stranica salona: kategorije, usluge sa cenama, galerija
@@ -55,8 +56,10 @@ public/images/            slike iz Figme
 **Nova stranica** — novi fajl sadržaja (npr. `content/en/pricing.ts`), registracija u `lib/content.ts`
 i ruta `app/pricing/page.tsx` koja radi isto što i `app/page.tsx`.
 
-**Drugi jezik** — `content/sr/site.ts` + `content/sr/home.ts`, pa registracija u `lib/content.ts`.
-Sledeći korak je ruta `app/[locale]/...`, a izbor jezika u headeru je već tu.
+**Jezici** — engleski je na `/`, `/pricing`, a srpski na `/sr`, `/sr/pricing`. Tekst je u
+`content/en/*` i `content/sr/*`. Izbor jezika (desktop: padajući meni, mobilni meni: SR / EN) vodi na
+istu stranicu na drugom jeziku. Nova stranica na oba jezika: sadržaj u oba foldera + po jedna ruta u
+`app/(en)/` i `app/sr/` (tri reda, kao `pricing/page.tsx`).
 
 **CMS** (Sanity, Strapi, Payload...) — model sadržaja je već u formi blokova, kao u CMS-u.
 Menja se samo telo funkcija `getPage` i `getSiteContent` u `lib/content.ts`.
@@ -66,6 +69,10 @@ Menja se samo telo funkcija `getPage` i `getSiteContent` u `lib/content.ts`.
 **Brend boje / font** — `src/styles/tokens.css`.
 
 ## Booking stranica (`/booking`)
+
+> **Trenutno isključena** (postoji samo jedan salon): `features.booking: false` u `content/*/site.ts`.
+> Stranice vraćaju 404, a link je uklonjen iz menija. Za uključivanje: `features.booking: true` i
+> vratiti stavku „Booking“ u `nav` i `footer.links`.
 
 Lista svih salona sa pretragom i filterima (Figma: „Booking page“).
 
@@ -118,10 +125,16 @@ Sav tekst je u `content/en/pricing.ts` (`plans` i `sections`).
   Na mobilnom se tabela skroluje horizontalno.
 - **FAQ** — odgovori nisu bili u dizajnu; napisani su na osnovu ostatka stranice i treba ih proveriti.
 
+## Dugmad i kontakt
+
+Dok ne postoje registracija i demo stranice, sva CTA dugmad (Start Free Trial, Request a Demo,
+Choose plan) vode na Instagram (`INSTAGRAM_URL` u `content/en/site.ts`) i otvaraju se u novom tabu.
+Login dugmad se ne prikazuju dok se u `site.ts` ne zadaju `login` i `businessLogin`.
+Cene se na celom sajtu prikazuju sa tačkom (1.500 RSD) — `formatPrice` u `lib/salon-format.ts`.
+
 ## Napomene
 
-- Slike (`public/images`) su izvezene iz Figme u 1x rezoluciji. Za oštar prikaz na retina ekranima
-  izvezite ih iz Figme u 2x (PNG/WebP) i zamenite fajlove pod istim imenima. Logo najbolje kao SVG.
+- Logo, hero laptop i kalendar (`public/images/*.webp`) su u 2000px širini, oštri i na retina ekranima.
 - Ikonice su ekvivalenti iz Iconify setova (tabler, mdi, lucide, fluent, weui, remix). Imena Figma
   slojeva (`tabler:check`, `weui:arrow-filled`, `fluent:cursor-click-24-filled`) odgovaraju 1:1, a za
   ostale je izabran najbliži ekvivalent.

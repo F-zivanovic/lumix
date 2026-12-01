@@ -1,15 +1,15 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { BillingPeriod, PricingPageContent, PricingPlan } from '@/content/types';
-import { Container, Eyebrow, Icon } from '@/components/ui';
+import { Container, Eyebrow, Icon, SmartLink } from '@/components/ui';
 import { formatPrice } from '@/lib/salon-format';
 import { ClosingCta } from '@/components/sections/ClosingCta/ClosingCta';
 import { WebsiteIncluded } from './WebsiteIncluded';
 import { ComparePlans } from './ComparePlans';
 import { MessageCredits } from './MessageCredits';
 import { PricingFaq } from './PricingFaq';
+import { planHref } from './planHref';
 import styles from './Pricing.module.css';
 
 /** Cene za izabrani period: cena po mesecu, ukupno godišnje i ušteda. */
@@ -94,8 +94,13 @@ function PricingPlans({ content, period, onChange: choose }: PricingPlansProps) 
             <button type="button" className={styles.periodLabel} aria-pressed={annual} onClick={() => choose('annual')}>
               {b.annual}
             </button>
-            {/* Kao u dizajnu: oznaka se vidi samo uz godišnje plaćanje */}
-            {annual && <span className={styles.freeBadge}>{b.annualBadge}</span>}
+            {/* Oznaka se vidi samo uz godišnje plaćanje; pri uključivanju "uklizava" zdesna i
+                glatko pomera ostatak reda ulevo (širina se animira od 0 do pune). */}
+            <span className={styles.freeWrap} data-visible={annual} aria-hidden={!annual}>
+              <span className={styles.freeInner}>
+                <span className={styles.freeBadge}>{b.annualBadge}</span>
+              </span>
+            </span>
           </div>
         </header>
 
@@ -125,13 +130,13 @@ function PricingPlans({ content, period, onChange: choose }: PricingPlansProps) 
                   {annual && <p className={styles.save}>{b.saveAnnual.replace('{amount}', money(p.savings))}</p>}
                 </div>
 
-                <Link
-                  href={`${content.signupHref}?plan=${plan.id}&billing=${period}`}
+                <SmartLink
+                  href={planHref(content.signupHref, plan.id, period)}
                   className={`${styles.cta} ${plan.highlighted ? styles.ctaPrimary : ''}`}
                 >
                   <span>{plan.cta}</span>
                   {plan.highlighted && <Icon name="chevron-right" size={16} className={styles.ctaIcon} />}
-                </Link>
+                </SmartLink>
 
                 <ul className={styles.features}>
                   {plan.features.map((f) => (

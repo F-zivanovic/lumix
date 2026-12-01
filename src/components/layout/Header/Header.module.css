@@ -54,7 +54,15 @@
 .navLink:hover::after,
 .navLink[aria-current='page']::after { transform: scaleX(1); }
 
+/* Broj i tačka postoje samo u mobilnom meniju */
+.navIndex,
+.navDot,
+.menuFooter,
+.mobileOnlyIcon { display: none; }
+
 .actions { display: flex; align-items: center; gap: 36px; }
+.desktopOnly { display: contents; }
+.loginRow { display: flex; align-items: center; gap: 36px; }
 
 .login {
   font-size: var(--fs-14);
@@ -67,6 +75,7 @@
 .businessLogin {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
   background: var(--color-brand);
@@ -79,7 +88,7 @@
 }
 .businessLogin:hover { background: var(--color-brand-600); }
 
-/* Jezik */
+/* Jezik (desktop) */
 .lang { position: relative; }
 .langTrigger {
   display: inline-flex;
@@ -125,36 +134,105 @@
 /* Srednji ekrani: zbijanje razmaka */
 @media (max-width: 1240px) {
   .navList { gap: 22px; }
-  .actions { gap: 20px; }
+  .actions, .loginRow { gap: 20px; }
 }
 
-/* Mobilni meni */
+/* ---------- Mobilni meni (preko celog ekrana) ---------- */
 @media (max-width: 1080px) {
   .burger { display: inline-flex; }
+  .isOpen { box-shadow: none; }
+
   .nav {
     display: flex;
     position: fixed;
-    inset: var(--header-h) 0 0 0;
-    margin: 0;
+    inset: 0;
+    z-index: -1; /* ispod logotipa i dugmeta za zatvaranje, iznad pozadine headera */
     flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 32px;
-    padding: 24px var(--gutter) 40px;
-    background: var(--color-surface);
+    padding: calc(var(--header-h) + 24px) var(--gutter) 0;
+    background:
+      radial-gradient(circle at 42% 8%, rgba(12, 152, 155, 0.16) 0%, rgba(12, 152, 155, 0.06) 32%, transparent 58%),
+      var(--color-surface);
     overflow-y: auto;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility var(--dur);
+    transition: opacity 250ms var(--ease), visibility 250ms;
   }
-  .navOpen { opacity: 1; visibility: visible; transform: none; }
-  .navList { flex-direction: column; align-items: stretch; gap: 0; }
-  .navList li { border-bottom: 1px solid var(--color-border); }
-  .navLink { display: block; padding: 16px 0; font-size: var(--fs-18); }
+  .navOpen { opacity: 1; visibility: visible; }
+
+  .navList { flex-direction: column; align-items: stretch; gap: 4px; }
+  .navLink {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 0;
+    font-size: clamp(1.75rem, 1.2rem + 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
   .navLink::after { display: none; }
-  .actions { flex-direction: column; align-items: stretch; gap: 16px; }
-  .langTrigger { width: 100%; padding: 12px; }
-  .login { text-align: center; padding: 10px; font-size: var(--fs-16); }
-  .businessLogin { justify-content: center; padding: 14px 16px; font-size: var(--fs-16); }
+  .navIndex {
+    display: inline-block;
+    width: 22px;
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--fs-13);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-text-body);
+  }
+  .navLink[aria-current='page'] .navIndex { color: var(--color-brand); }
+  .navDot {
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--color-brand);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .navLink[aria-current='page'] .navDot { opacity: 1; transform: none; }
+
+  /* Stavke ulaze jedna za drugom */
+  .navOpen .navList li { animation: menu-in 420ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms + 60ms); }
+
+  .actions { flex-direction: column; align-items: stretch; gap: 16px; margin-top: auto; padding-top: 32px; }
+  .desktopOnly { display: none; }
+  .loginRow { justify-content: space-between; gap: 16px; }
+  .login { padding: 12px 0; font-size: var(--fs-18); }
+  .businessLogin { padding: 16px 22px; border-radius: 12px; font-size: var(--fs-16); font-weight: 600; }
+  .mobileOnlyIcon { display: inline-block; }
+
+  .menuFooter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin: 24px calc(var(--gutter) * -1) 0;
+    padding: 20px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+  }
+  .langSwitch { display: flex; align-items: center; gap: 6px; font-size: var(--fs-16); color: var(--color-ink); }
+  .langItem { display: inline-flex; align-items: center; gap: 6px; }
+  .langSwitch button { padding: 8px 4px; font-weight: 500; color: var(--color-ink); }
+  .langSwitch button[aria-pressed='true'] { color: var(--color-brand); }
+  .social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1.5px solid var(--color-brand);
+    border-radius: 50%;
+    color: var(--color-brand);
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+  .social:hover { background: var(--color-brand); color: var(--color-white); }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }

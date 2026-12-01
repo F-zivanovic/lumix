@@ -114,8 +114,12 @@
 
 @media (max-width: 960px) {
   .inner { flex-direction: column; align-items: stretch; gap: 48px; padding-top: var(--section-y); padding-bottom: var(--section-y); }
-  .copy { flex-basis: auto; max-width: 640px; }
+  .copy { flex-basis: auto; max-width: 640px; margin-inline: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .title { margin-inline: auto; }
   .card { padding: 32px 24px; }
+  .description { margin-inline: auto; }
+  .bullets { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; }
+  .ctas { justify-content: center; }
   .media { width: 100%; max-width: 685px; align-self: center; }
   .frame { padding: 12px; }
 }

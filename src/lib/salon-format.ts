@@ -33,5 +33,8 @@ export function formatOpeningHours(hours: OpeningHours, t: Pick<SalonPageContent
     .join(' · ');
 }
 
-const priceFmt = new Intl.NumberFormat('en-US');
-export const formatPrice = (value: number) => priceFmt.format(value);
+/** Cene na celom sajtu: tačka kao separator hiljada (1.500 RSD), bez obzira na jezik. */
+export const formatPrice = (value: number) =>
+  Math.round(value)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '.');

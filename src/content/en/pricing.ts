@@ -1,4 +1,5 @@
 import type { PricingPageContent } from '../types';
+import { INSTAGRAM_URL } from './site';
 
 export const pricing: PricingPageContent = {
   slug: '/pricing',
@@ -23,7 +24,7 @@ export const pricing: PricingPageContent = {
     billedMonthly: 'Billed monthly',
     saveAnnual: 'Save {amount} per year',
   },
-  signupHref: '/signup',
+  signupHref: INSTAGRAM_URL,
   plans: [
     {
       id: 'starter',
@@ -221,8 +222,8 @@ export const pricing: PricingPageContent = {
       description:
         'Set up your booking widget in minutes and start accepting appointments directly on your website.',
       ctas: [
-        { label: 'Start Free Trial', href: '/signup', variant: 'primary', icon: 'chevron-right' },
-        { label: 'Request a Demo', href: '/demo', variant: 'outline' },
+        { label: 'Start Free Trial', href: INSTAGRAM_URL, variant: 'primary', icon: 'chevron-right' },
+        { label: 'Request a Demo', href: INSTAGRAM_URL, variant: 'outline' },
       ],
     },
   },

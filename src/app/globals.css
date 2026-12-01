@@ -7,6 +7,9 @@
 }
 
 html {
+  /* Boja ispod podnožja (prevlačenje na kraju stranice, traka telefona) — bez belog dela ispod footera.
+     Sama stranica ima belu pozadinu preko body elementa. */
+  background-color: #0a7476;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-h);
@@ -18,10 +21,24 @@ body {
   font-size: var(--fs-16);
   line-height: var(--lh-body);
   color: var(--color-ink);
+  min-height: 100svh;
   background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Gornja polovina iza stranice ostaje bela (prevlačenje na vrhu), donja je boje podnožja (html). */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--color-surface);
+  z-index: -1;
+  pointer-events: none;
 }
 
 h1, h2, h3, h4, p, ul {

@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '../Icon';
+import { SmartLink } from '../SmartLink';
 import styles from './Button.module.css';
 
 type Variant = 'primary' | 'outline' | 'solid' | 'ghost';
@@ -36,9 +36,9 @@ export function Button({
     .join(' ');
   const dims = icon ? iconSizes[icon] ?? { w: 16, h: 16 } : null;
   return (
-    <Link href={href} className={cls}>
+    <SmartLink href={href} className={cls}>
       <span>{children}</span>
       {icon && dims && <Icon name={icon} width={dims.w} height={dims.h} className={styles.icon} />}
-    </Link>
+    </SmartLink>
   );
 }

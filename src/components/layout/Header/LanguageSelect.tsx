@@ -7,13 +7,14 @@ import styles from './Header.module.css';
 
 interface LanguageSelectProps {
   languages: { code: Locale; label: string }[];
-  current?: Locale;
+  current: Locale;
+  label: string;
+  onSelect: (code: Locale) => void;
 }
 
-/** Izbor jezika. Kada se uvede i18n ruting (/sr, /en), ovde ide navigacija. */
-export function LanguageSelect({ languages, current = 'en' }: LanguageSelectProps) {
+/** Izbor jezika (desktop). Prelazi na istu stranicu na izabranom jeziku. */
+export function LanguageSelect({ languages, current, label, onSelect }: LanguageSelectProps) {
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState<Locale>(current);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,11 +22,16 @@ export function LanguageSelect({ languages, current = 'en' }: LanguageSelectProp
     const onDown = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
-  const selected = languages.find((l) => l.code === value) ?? languages[0];
+  const selected = languages.find((l) => l.code === current) ?? languages[0];
 
   return (
     <div className={styles.lang} ref={ref}>
@@ -34,6 +40,7 @@ export function LanguageSelect({ languages, current = 'en' }: LanguageSelectProp
         className={styles.langTrigger}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={`${label}: ${selected.label}`}
         onClick={() => setOpen((v) => !v)}
       >
         <Icon name="globe" size={18} />
@@ -41,17 +48,18 @@ export function LanguageSelect({ languages, current = 'en' }: LanguageSelectProp
         <Icon name="chevron-down" size={12} className={open ? styles.chevronUp : undefined} />
       </button>
       {open && (
-        <ul className={styles.langMenu} role="listbox" aria-label="Language">
+        <ul className={styles.langMenu} role="listbox" aria-label={label}>
           {languages.map((l) => (
             <li key={l.code}>
               <button
                 type="button"
                 role="option"
-                aria-selected={l.code === value}
+                lang={l.code}
+                aria-selected={l.code === current}
                 className={styles.langOption}
                 onClick={() => {
-                  setValue(l.code);
                   setOpen(false);
+                  onSelect(l.code);
                 }}
               >
                 {l.label}
